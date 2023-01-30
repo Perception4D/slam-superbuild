@@ -1,0 +1,15 @@
+Issue tracked here: https://github.com/microsoft/vcpkg/issues/23372
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1e61bfdb..c2eadfc4 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -128,7 +128,7 @@ endif()
+ if(CMAKE_COMPILER_IS_MSVC)
+   add_definitions("-DBOOST_ALL_NO_LIB -D_SCL_SECURE_NO_WARNINGS -D_CRT_SECURE_NO_WARNINGS -DNOMINMAX -DPCL_ONLY_CORE_POINT_TYPES ${SSE_DEFINITIONS}")
+   
+-  if("${CMAKE_CXX_FLAGS}" STREQUAL "${CMAKE_CXX_FLAGS_DEFAULT}")
++  if(1)
+     string(APPEND CMAKE_CXX_FLAGS " /fp:precise /wd4800 /wd4521 /wd4251 /wd4275 /wd4305 /wd4355 ${SSE_FLAGS} ${AVX_FLAGS} /bigobj")
+ 
+     # Add extra code generation/link optimizations

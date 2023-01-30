@@ -1,0 +1,25 @@
+option(INSTALL_Ceres "Whether to use system Ceres or to install one" ON)
+
+if (${INSTALL_Ceres})
+  find_dependencies(Ceres
+    DEPENDS Boost Eigen3 Glog
+  )
+
+  ExternalProject_Add(Ceres
+    DEPENDS ${Ceres_DEPENDS}
+
+    GIT_REPOSITORY https://github.com/ceres-solver/ceres-solver
+    GIT_TAG 2.1.0
+    GIT_SHALLOW 1
+    PREFIX ${PREFIX_DIR}
+
+    CMAKE_ARGS
+      -DBUILD_EXAMPLES:BOOL=OFF
+      -DBUILD_TESTING:BOOL=OFF
+      -DEigen3_DIR:PATH=${Eigen3_INSTALL_DIR}
+      -Dglog_DIR:PATH=${Glog_INSTALL_DIR}
+      ${GENERIC_PROJECTS_ARGS}
+  )
+
+  set(Ceres_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Ceres")
+endif()
