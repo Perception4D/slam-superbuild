@@ -4,6 +4,7 @@ option(BUILD_SLAM_SHARED_LIBS "Build shared libs on SLAM (FORCE to OFF if paravi
 option(ENABLE_OpenCV "Build SLAM parts that require OPENCV if OPENCV is found" OFF)
 option(ENABLE_g2o "Build SLAM parts that require G2o if G2o is found" OFF)
 option(ENABLE_gtsam "Build SLAM parts that require Gtsam if Gtsam is found" OFF)
+option(ENABLE_teaserpp "Build SLAM parts that require teaserpp if teaserpp is found" OFF)
 
 set(BUILD_SHARED_LIBS ${BUILD_SLAM_SHARED_LIBS})
 
@@ -19,7 +20,7 @@ if (${USE_CUSTOM_SLAM})
 endif()
 
 find_dependencies(SLAM
-  DEPENDS Eigen3 PCL Ceres nanoflann g2o GTSAM
+  DEPENDS Eigen3 PCL Ceres nanoflann g2o GTSAM teaserpp
 )
 
 set(download_step)
@@ -53,11 +54,13 @@ ExternalProject_Add(SLAM
     -DCeres_DIR:PATH=${Ceres_DIR}
     -Dg2o_DIR:PATH=${g2o_DIR}
     -DGTSAM_DIR:PATH=${GTSAM_DIR}
+    -Dteaserpp_DIR:PATH=${teaserpp_DIR}
     -DSLAM_PARAVIEW_PLUGIN:BOOL=${SLAM_PARAVIEW_PLUGIN}
     -DParaView_DIR:PATH=${PARAVIEW_BUILD_PATH}
     -DBUILD_SHARED_LIBS:BOOL=${BUILD_SHARED_LIBS}
     -DENABLE_OpenCV=${ENABLE_OpenCV}
     -DENABLE_g2o=${ENABLE_g2o}
     -DENABLE_GTSAM=${ENABLE_GTSAM}
+    -DENABLE_teaserpp=${ENABLE_teaserpp}
     ${GENERIC_PROJECTS_ARGS}
 )
