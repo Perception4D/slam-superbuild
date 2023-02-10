@@ -1,6 +1,6 @@
-option(USE_CUSTOM_SLAM "Whether to use default SLAM (downloaded from kitware) or not" OFF)
+option(USE_CUSTOM_SLAM "Whether to use custom SLAM (default lays in superbuild parent directory) or to download sources" ON)
 option(SLAM_PARAVIEW_PLUGIN "Whether to build a SLAM plugin paraview wrapping" OFF)
-option(BUILD_SLAM_SHARED_LIBS "Build shared libs on slam (FORCE to OFF if paraview wrapping is activated)" ON)
+option(BUILD_SLAM_SHARED_LIBS "Build shared libs on SLAM (FORCE to OFF if paraview wrapping is activated)" ON)
 
 set(BUILD_SHARED_LIBS ${BUILD_SLAM_SHARED_LIBS})
 
@@ -11,7 +11,8 @@ if (${SLAM_PARAVIEW_PLUGIN})
 endif()
 
 if (${USE_CUSTOM_SLAM})
-  set(SLAM_SOURCE_PATH "" CACHE PATH "PATH to SLAM directory")
+  get_filename_component(SB_SOURCE_PARENT ${CMAKE_SOURCE_DIR} DIRECTORY)
+  set(SLAM_SOURCE_PATH "${SB_SOURCE_PARENT}" CACHE PATH "PATH to SLAM directory")
 endif()
 
 find_dependencies(SLAM
