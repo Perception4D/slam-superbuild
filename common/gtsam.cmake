@@ -9,7 +9,8 @@ if (${INSTALL_Gtsam})
     DEPENDS ${Gtsam_DEPENDS}
 
     GIT_REPOSITORY https://github.com/borglab/gtsam
-    GIT_TAG 4.2a8
+    GIT_TAG 4.2a8 # Warning : this version is not compatible with
+                  # old gcc version (e.g. Ubuntu 16 default gcc)
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
     PATCH_COMMAND ${gtsam_patch_command}

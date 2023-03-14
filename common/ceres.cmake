@@ -9,7 +9,8 @@ if (${INSTALL_Ceres})
     DEPENDS ${Ceres_DEPENDS}
 
     GIT_REPOSITORY https://github.com/ceres-solver/ceres-solver
-    GIT_TAG 2.1.0
+    GIT_TAG 2.1.0 # Warning : this version is not compatible with
+                  # old gcc version (e.g. Ubuntu 16 default gcc)
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
 
