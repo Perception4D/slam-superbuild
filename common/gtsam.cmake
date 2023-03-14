@@ -39,5 +39,5 @@ if (${INSTALL_Gtsam})
 endif()
 
 if(MSVC)
-  add_patch_command_step(gtsam ninja-windows-compatibility)
+  add_patch_command_step(Gtsam ninja-windows-compatibility)
 endif()
