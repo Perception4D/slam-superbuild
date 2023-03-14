@@ -64,7 +64,7 @@ if (${INSTALL_Boost})
     BUILD_IN_SOURCE True # needed as Boost is meant to be built in source
 
     CONFIGURE_COMMAND
-      <SOURCE_DIR>/bootstrap.bat 
+      <SOURCE_DIR>/bootstrap.bat
     BUILD_COMMAND
       <SOURCE_DIR>/b2
         ${boost_options}
@@ -82,5 +82,8 @@ if (${INSTALL_Boost})
     COMMENT "Copy .dll files to the bin/ directory"
     WORKING_DIRECTORY <SOURCE_DIR>)
 
-  set(Boost_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Boost-1.76.0")
+  set(Boost_ROOT ${CMAKE_INSTALL_PREFIX})
+  set(Boost_DIR "${Boost_ROOT}/lib/cmake/Boost-1.76.0")
+  set(Boost_LIB_DIR "${Boost_ROOT}/lib")
+
 endif()

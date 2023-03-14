@@ -56,7 +56,15 @@ if (${INSTALL_PCL})
       -DWITH_RSSDK2:BOOL=OFF
       -DWITH_OPENGL:BOOL=OFF
       -DBoost_USE_STATIC_LIBS:BOOL=${boost_use_static}
-      -DBoost_DIR:PATH=${Boost_INSTALL_DIR}
+      -DBOOST_ROOT=${Boost_ROOT}
+      #The following lines are mandatory to prevent a bug where PCL links against SYSTEM boost
+      -DBoost_DIR:PATH=${Boost_DIR}
+      -DBoost_NO_BOOST_CMAKE:BOOL=${Boost_NO_BOOST_CMAKE}
+      -DBoost_USE_MULTITHREAD:BOOL=ON
+      -DBOOST_LIBRARYDIR=${Boost_LIB_DIR}
+      -DBoost_LIBRARY_DIR_RELEASE=${Boost_LIB_DIR}
+      -DBoost_LIBRARY_DIR_DEBUG=${Boost_LIB_DIR}
+      -DPCL_BUILD_WITH_BOOST_DYNAMIC_LINKING_WIN32:BOOL=ON
       -DEigen3_DIR:PATH=${Eigen3_INSTALL_DIR}
       ${GENERIC_PROJECTS_ARGS}
   )
