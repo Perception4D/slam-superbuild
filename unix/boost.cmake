@@ -1,4 +1,4 @@
-option(INSTALL_Boost "Whether to use system boost or to install one" OFF)
+option(INSTALL_Boost "Whether to use system boost or to install one" ON)
 
 if (${INSTALL_Boost})
   set(boost_use_static OFF)

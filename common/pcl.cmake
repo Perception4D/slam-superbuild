@@ -1,4 +1,4 @@
-option(INSTALL_PCL "Whether to use system PCL or to install one" OFF)
+option(INSTALL_PCL "Whether to use system PCL or to install one" ON)
 
 if (${INSTALL_PCL})
   find_dependencies(PCL
