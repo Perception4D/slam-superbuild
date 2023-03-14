@@ -1,6 +1,9 @@
-option(USE_CUSTOM_SLAM "Whether to use default SLAM (downloaded from kitware) or not" OFF)
+option(USE_CUSTOM_SLAM "Whether to use custom SLAM (default lays in superbuild parent directory) or to download sources" ON)
 option(SLAM_PARAVIEW_PLUGIN "Whether to build a SLAM plugin paraview wrapping" OFF)
-option(BUILD_SLAM_SHARED_LIBS "Build shared libs on slam (FORCE to OFF if paraview wrapping is activated)" ON)
+option(BUILD_SLAM_SHARED_LIBS "Build shared libs on SLAM (FORCE to OFF if paraview wrapping is activated)" ON)
+option(ENABLE_OpenCV "Build SLAM parts that require OPENCV if OPENCV is found" OFF)
+option(ENABLE_g2o "Build SLAM parts that require G2o if G2o is found" OFF)
+option(ENABLE_gtsam "Build SLAM parts that require Gtsam if Gtsam is found" OFF)
 
 set(BUILD_SHARED_LIBS ${BUILD_SLAM_SHARED_LIBS})
 
@@ -11,7 +14,8 @@ if (${SLAM_PARAVIEW_PLUGIN})
 endif()
 
 if (${USE_CUSTOM_SLAM})
-  set(SLAM_SOURCE_PATH "" CACHE PATH "PATH to SLAM directory")
+  get_filename_component(SB_SOURCE_PARENT ${CMAKE_SOURCE_DIR} DIRECTORY)
+  set(SLAM_SOURCE_PATH "${SB_SOURCE_PARENT}" CACHE PATH "PATH to SLAM directory")
 endif()
 
 find_dependencies(SLAM
@@ -52,7 +56,8 @@ ExternalProject_Add(SLAM
     -DSLAM_PARAVIEW_PLUGIN:BOOL=${SLAM_PARAVIEW_PLUGIN}
     -DParaView_DIR:PATH=${PARAVIEW_BUILD_PATH}
     -DBUILD_SHARED_LIBS:BOOL=${BUILD_SHARED_LIBS}
-    -DSLAM_INSTALL_INCLUDE_DIR:PATH=${CMAKE_INSTALL_PREFIX}/include
-    -DSLAM_INSTALL_LIBRARY_DIR:PATH=${CMAKE_INSTALL_PREFIX}/lib
+    -DENABLE_OpenCV=${ENABLE_OpenCV}
+    -DENABLE_g2o=${ENABLE_g2o}
+    -DENABLE_gtsam=${ENABLE_gtsam}
     ${GENERIC_PROJECTS_ARGS}
 )
