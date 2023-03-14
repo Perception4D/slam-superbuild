@@ -12,6 +12,7 @@ if (${INSTALL_Gtsam})
     GIT_TAG 4.2a8
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
+    PATCH_COMMAND ${gtsam_patch_command}
 
     CMAKE_ARGS
       -DGTSAM_USE_SYSTEM_EIGEN:BOOL=ON
@@ -34,4 +35,8 @@ if (${INSTALL_Gtsam})
   )
 
   set(Gtsam_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/GTSAM")
+endif()
+
+if(MSVC)
+  add_patch_command_step(gtsam ninja-windows-compatibility)
 endif()
