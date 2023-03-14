@@ -36,8 +36,9 @@ if (${INSTALL_Gtsam})
   )
 
   set(Gtsam_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/GTSAM")
-endif()
 
-if(MSVC)
-  add_patch_command_step(Gtsam ninja-windows-compatibility)
+  if(MSVC)
+    reset_patches_step(Gtsam)
+    add_patch_command_step(Gtsam ninja-windows-compatibility)
+  endif()
 endif()
