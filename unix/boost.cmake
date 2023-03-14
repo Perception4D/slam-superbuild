@@ -1,4 +1,4 @@
-option(INSTALL_Boost "Whether to use system boost or to install one" OFF)
+option(INSTALL_Boost "Whether to use system boost or to install one" ON)
 
 if (${INSTALL_Boost})
   set(boost_use_static OFF)
@@ -18,29 +18,6 @@ if (${INSTALL_Boost})
     chrono
     date_time
     atomic)
-
-  set(boost_git_submodule_path ${boost_required_lib})
-  list(TRANSFORM boost_git_submodule_path PREPEND "libs/")
-  list(APPEND boost_git_submodule_path
-    tools/build # contain the b2 executable, needed to build boost
-    tools/boost_install # contain all the install rules of boost
-
-    # Filesystem depedencies
-    libs/assert
-    libs/atomic
-    libs/core
-    libs/container_hash
-    libs/detail
-    libs/io
-    libs/iterator
-    libs/range
-    libs/smart_ptr
-    libs/static_assert
-    libs/type_traits
-
-    libs/config # library needed to configure boost
-    libs/headers # fake library, but needed for header-only library
-  )
 
   set(boost_options ${boost_required_lib})
   list(TRANSFORM boost_options PREPEND --with-)
@@ -62,10 +39,9 @@ if (${INSTALL_Boost})
     PREFIX ${PREFIX_DIR}
     LOG_DOWNLOAD ON
     LOG_INSTALL ON
-    GIT_SUBMODULES ${boost_git_submodule_path}
 
     BUILD_IN_SOURCE True # needed as Boost is meant to be built in source
-    
+
     CONFIGURE_COMMAND
       <SOURCE_DIR>/bootstrap.sh --prefix=${CMAKE_INSTALL_PREFIX}
     BUILD_COMMAND
@@ -74,5 +50,8 @@ if (${INSTALL_Boost})
       <SOURCE_DIR>/b2 ${boost_options} install
   )
 
-  set(Boost_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Boost-1.76.0")
+
+  set(Boost_ROOT ${CMAKE_INSTALL_PREFIX})
+  set(Boost_DIR "${Boost_ROOT}/lib/cmake/Boost-1.76.0")
+  set(Boost_LIB_DIR "${Boost_ROOT}/lib")
 endif()

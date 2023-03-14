@@ -9,9 +9,11 @@ if (${INSTALL_Gtsam})
     DEPENDS ${Gtsam_DEPENDS}
 
     GIT_REPOSITORY https://github.com/borglab/gtsam
-    GIT_TAG 4.2a8
+    GIT_TAG 4.2a8 # Warning : this version is not compatible with
+                  # old gcc version (e.g. Ubuntu 16 default gcc)
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
+    PATCH_COMMAND ${gtsam_patch_command}
 
     CMAKE_ARGS
       -DGTSAM_USE_SYSTEM_EIGEN:BOOL=ON
@@ -21,14 +23,10 @@ if (${INSTALL_Gtsam})
       -DGTSAM_UNSTABLE_BUILD_PYTHON:BOOL=OFF
       -DGTSAM_BUILD_UNSTABLE:BOOL=OFF
       -DGTSAM_INSTALL_MATLAB_TOOLBOX:BOOL=OFF
-      -DGTSAM_INSTALL_CPP_UNITLITE:BOOL=OFF
       -DGTSAM_WITH_TBB:BOOL=OFF
       -DGTSAM_DISABLE_NEW_TIMERS:BOOL=OFF
-      -DGTSAM_INSTALL_CPPUNITLITE:BOOL=OFF
-      -DGTSAM_INSTALL_MATLAB_TOOLBOX:BOOL=OFF
-      -DGTSAM_WITH_TBB:BOOL=OFF
       -DBoost_USE_STATIC_LIBS:BOOL=${boost_use_static}
-      -DBoost_DIR:PATH=${Boost_INSTALL_DIR}
+      -DBoost_DIR:PATH=${Boost_DIR}
       # Pb of metis dep at packaging
       # see https://github.com/borglab/gtsam/issues/380 for more details
       # Next param disables metis use
@@ -38,4 +36,8 @@ if (${INSTALL_Gtsam})
   )
 
   set(Gtsam_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/GTSAM")
+endif()
+
+if(MSVC)
+  add_patch_command_step(gtsam ninja-windows-compatibility)
 endif()
