@@ -5,6 +5,10 @@ if (${INSTALL_Ceres})
     DEPENDS Boost Eigen3 Glog
   )
 
+  if (WIN32)
+    set(extra_cxx_flags "/MD")
+  endif()
+
   ExternalProject_Add(Ceres
     DEPENDS ${Ceres_DEPENDS}
 
@@ -20,6 +24,7 @@ if (${INSTALL_Ceres})
       -DEigen3_DIR:PATH=${Eigen3_INSTALL_DIR}
       -Dglog_DIR:PATH=${Glog_INSTALL_DIR}
       ${GENERIC_PROJECTS_ARGS}
+      -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} ${extra_cxx_flags}"
   )
 
   set(Ceres_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Ceres")
