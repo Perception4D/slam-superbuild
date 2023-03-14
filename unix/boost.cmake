@@ -19,29 +19,6 @@ if (${INSTALL_Boost})
     date_time
     atomic)
 
-  set(boost_git_submodule_path ${boost_required_lib})
-  list(TRANSFORM boost_git_submodule_path PREPEND "libs/")
-  list(APPEND boost_git_submodule_path
-    tools/build # contain the b2 executable, needed to build boost
-    tools/boost_install # contain all the install rules of boost
-
-    # Filesystem depedencies
-    libs/assert
-    libs/atomic
-    libs/core
-    libs/container_hash
-    libs/detail
-    libs/io
-    libs/iterator
-    libs/range
-    libs/smart_ptr
-    libs/static_assert
-    libs/type_traits
-
-    libs/config # library needed to configure boost
-    libs/headers # fake library, but needed for header-only library
-  )
-
   set(boost_options ${boost_required_lib})
   list(TRANSFORM boost_options PREPEND --with-)
   list(APPEND boost_options
@@ -62,10 +39,9 @@ if (${INSTALL_Boost})
     PREFIX ${PREFIX_DIR}
     LOG_DOWNLOAD ON
     LOG_INSTALL ON
-    GIT_SUBMODULES ${boost_git_submodule_path}
 
     BUILD_IN_SOURCE True # needed as Boost is meant to be built in source
-    
+
     CONFIGURE_COMMAND
       <SOURCE_DIR>/bootstrap.sh --prefix=${CMAKE_INSTALL_PREFIX}
     BUILD_COMMAND
