@@ -6,7 +6,7 @@ if (${INSTALL_Ceres})
   )
 
   if (WIN32)
-    set(extra_cxx_flags "/MD")
+    set(extra_cxx_flags "-DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS} /MD")
   endif()
 
   ExternalProject_Add(Ceres
@@ -24,7 +24,7 @@ if (${INSTALL_Ceres})
       -DEigen3_DIR:PATH=${Eigen3_INSTALL_DIR}
       -Dglog_DIR:PATH=${Glog_INSTALL_DIR}
       ${GENERIC_PROJECTS_ARGS}
-      -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} ${extra_cxx_flags}"
+      ${extra_cxx_flags}
   )
 
   set(Ceres_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Ceres")
