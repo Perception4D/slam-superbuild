@@ -50,8 +50,7 @@ if (${INSTALL_Boost})
       <SOURCE_DIR>/b2 ${boost_options} install
   )
 
-  set(BOOST_ROOT ${CMAKE_INSTALL_PREFIX})
-  set(Boost_DIR "${Boost_ROOT}/lib/cmake/Boost-1.76.0")
-  set(Boost_LIB_DIR "${Boost_ROOT}/lib")
+  set(Boost_DIR ${CMAKE_INSTALL_PREFIX}/lib/cmake/Boost-1.76.0)
+  set(Boost_INCLUDE_DIR ${CMAKE_INSTALL_PREFIX}/include)
 
 endif()
