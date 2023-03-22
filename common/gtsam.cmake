@@ -1,12 +1,12 @@
-option(INSTALL_Gtsam "Whether to use system Gtsam or to install one" OFF)
+option(INSTALL_GTSAM "Whether to use system Gtsam or to install one" OFF)
 
-if (${INSTALL_Gtsam})
-  find_dependencies(Gtsam
+if (${INSTALL_GTSAM})
+  find_dependencies(GTSAM
     DEPENDS Eigen3 Boost
   )
 
-  ExternalProject_Add(Gtsam
-    DEPENDS ${Gtsam_DEPENDS}
+  ExternalProject_Add(GTSAM
+    DEPENDS ${GTSAM_DEPENDS}
 
     GIT_REPOSITORY https://github.com/borglab/gtsam
     GIT_TAG 4.2a8 # Warning : this version is not compatible with
@@ -17,7 +17,7 @@ if (${INSTALL_Gtsam})
 
     CMAKE_ARGS
       -DGTSAM_USE_SYSTEM_EIGEN:BOOL=ON
-      -DEIGEN3_INCLUDE_DIR:PATH=${CMAKE_INSTALL_PREFIX}/include/eigen3/
+      -DEIGEN3_INCLUDE_DIR:PATH=${Eigen3_INCLUDE_DIR}
       -DGTSAM_BUILD_TESTS:BOOL=OFF
       -DGTSAM_BUILD_EXAMPLES_ALWAYS:BOOL=OFF
       -DGTSAM_UNSTABLE_BUILD_PYTHON:BOOL=OFF
@@ -35,10 +35,10 @@ if (${INSTALL_Gtsam})
       ${GENERIC_PROJECTS_ARGS}
   )
 
-  set(Gtsam_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/GTSAM")
+  set(GTSAM_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/GTSAM")
 
   if(MSVC)
-    reset_patches_step(Gtsam)
-    add_patch_command_step(Gtsam ninja-windows-compatibility)
+    reset_patches_step(GTSAM)
+    add_patch_command_step(GTSAM ninja-windows-compatibility)
   endif()
 endif()

@@ -56,7 +56,7 @@ if (${INSTALL_PCL})
       -DWITH_RSSDK2:BOOL=OFF
       -DWITH_OPENGL:BOOL=OFF
       -DBoost_USE_STATIC_LIBS:BOOL=${boost_use_static}
-      -DBOOST_ROOT=${Boost_ROOT}
+      -DBOOST_ROOT=${BOOST_ROOT}
       #The following lines are mandatory to prevent a bug where PCL links against SYSTEM boost
       -DBoost_DIR:PATH=${Boost_DIR}
       -DBoost_NO_BOOST_CMAKE:BOOL=${Boost_NO_BOOST_CMAKE}
@@ -65,7 +65,8 @@ if (${INSTALL_PCL})
       -DBoost_LIBRARY_DIR_RELEASE=${Boost_LIB_DIR}
       -DBoost_LIBRARY_DIR_DEBUG=${Boost_LIB_DIR}
       -DPCL_BUILD_WITH_BOOST_DYNAMIC_LINKING_WIN32:BOOL=OFF
-      -DEigen3_DIR:PATH=${Eigen3_INSTALL_DIR}
+      -DEigen3_DIR:PATH=${Eigen3_DIR}
+      -DEIGEN_INCLUDE_DIRS=${Eigen3_INCLUDE_DIR}
       ${GENERIC_PROJECTS_ARGS}
   )
 
@@ -80,8 +81,8 @@ if (${INSTALL_PCL})
   endif()
 
   if (UNIX)
-    set(PCL_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/share/pcl-1.10/")
+    set(PCL_DIR "${CMAKE_INSTALL_PREFIX}/share/pcl-1.10/")
   elseif(WIN32)
-    set(PCL_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/cmake")
+    set(PCL_DIR "${CMAKE_INSTALL_PREFIX}/cmake")
   endif()
 endif()
