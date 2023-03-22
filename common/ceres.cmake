@@ -2,7 +2,7 @@ option(INSTALL_Ceres "Whether to use system Ceres or to install one" ON)
 
 if (${INSTALL_Ceres})
   find_dependencies(Ceres
-    DEPENDS Boost Eigen3 Glog
+    DEPENDS Boost Eigen3 glog
   )
 
   if (WIN32)
@@ -21,11 +21,11 @@ if (${INSTALL_Ceres})
     CMAKE_ARGS
       -DBUILD_EXAMPLES:BOOL=OFF
       -DBUILD_TESTING:BOOL=OFF
-      -DEigen3_DIR:PATH=${Eigen3_INSTALL_DIR}
-      -Dglog_DIR:PATH=${Glog_INSTALL_DIR}
+      -DEigen3_DIR:PATH=${Eigen3_DIR}
+      -Dglog_DIR:PATH=${glog_DIR}
       ${GENERIC_PROJECTS_ARGS}
       ${extra_cxx_flags}
   )
 
-  set(Ceres_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Ceres")
+  set(Ceres_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Ceres")
 endif()

@@ -19,7 +19,7 @@ if (${USE_CUSTOM_SLAM})
 endif()
 
 find_dependencies(SLAM
-  DEPENDS Eigen3 PCL Ceres Nanoflann G2O Gtsam
+  DEPENDS Eigen3 PCL Ceres nanoflann g2o GTSAM
 )
 
 set(download_step)
@@ -47,17 +47,17 @@ ExternalProject_Add(SLAM
   PREFIX ${PREFIX_DIR}
 
   CMAKE_ARGS
-    -DEigen3_DIR:PATH=${Eigen3_INSTALL_DIR}
-    -DPCL_DIR:PATH=${PCL_INSTALL_DIR}
-    -Dnanoflann_DIR:PATH=${Nanoflann_INSTALL_DIR}
-    -DCeres_DIR:PATH=${Ceres_INSTALL_DIR}
-    -Dg2o_DIR:PATH=${G2O_INSTALL_DIR}
-    -DGTSAM_DIR:PATH=${Gtsam_INSTALL_DIR}
+    -DEigen3_DIR:PATH=${Eigen3_DIR}
+    -DPCL_DIR:PATH=${PCL_DIR}
+    -Dnanoflann_DIR:PATH=${nanoflann_DIR}
+    -DCeres_DIR:PATH=${Ceres_DIR}
+    -Dg2o_DIR:PATH=${g2o_DIR}
+    -DGTSAM_DIR:PATH=${GTSAM_DIR}
     -DSLAM_PARAVIEW_PLUGIN:BOOL=${SLAM_PARAVIEW_PLUGIN}
     -DParaView_DIR:PATH=${PARAVIEW_BUILD_PATH}
     -DBUILD_SHARED_LIBS:BOOL=${BUILD_SHARED_LIBS}
     -DENABLE_OpenCV=${ENABLE_OpenCV}
     -DENABLE_g2o=${ENABLE_g2o}
-    -DENABLE_gtsam=${ENABLE_gtsam}
+    -DENABLE_GTSAM=${ENABLE_GTSAM}
     ${GENERIC_PROJECTS_ARGS}
 )

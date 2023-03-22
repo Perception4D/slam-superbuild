@@ -1,7 +1,7 @@
-option(INSTALL_Glog "Whether to use system glog or to install one" ON)
+option(INSTALL_glog "Whether to use system glog or to install one" ON)
 
-if (${INSTALL_Glog})
-  ExternalProject_Add(Glog
+if (${INSTALL_glog})
+  ExternalProject_Add(glog
 
     GIT_REPOSITORY https://github.com/google/glog
     GIT_TAG v0.6.0
@@ -14,5 +14,5 @@ if (${INSTALL_Glog})
       ${GENERIC_PROJECTS_ARGS}
   )
 
-  set(Glog_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/glog")
+  set(glog_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/glog")
 endif()
