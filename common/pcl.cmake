@@ -2,7 +2,7 @@ option(INSTALL_PCL "Whether to use system PCL or to install one" ON)
 
 if (${INSTALL_PCL})
   find_dependencies(PCL
-    DEPENDS Eigen3 Boost
+    DEPENDS Eigen3 Boost flann
   )
 
   ExternalProject_Add(PCL
@@ -59,6 +59,7 @@ if (${INSTALL_PCL})
       -DBoost_DIR:PATH=${Boost_DIR}
       -DBoost_INCLUDE_DIR:PATH=${Boost_INCLUDE_DIR}
       -DPCL_BUILD_WITH_BOOST_DYNAMIC_LINKING_WIN32:BOOL=OFF
+      -Dflann_DIR:PATH=${flann_DIR}
       -DEigen3_DIR:PATH=${Eigen3_DIR}
       -DEIGEN_INCLUDE_DIRS=${Eigen3_INCLUDE_DIR}
       ${GENERIC_PROJECTS_ARGS}

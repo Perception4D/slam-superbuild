@@ -56,6 +56,9 @@ else()
   include(unix/boost.cmake)
 endif()
 
+# INSTALL Flann (For PCL)
+include(common/flann.cmake)
+
 # INSTALL PCL
 include(common/pcl.cmake)
 
