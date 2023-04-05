@@ -28,10 +28,13 @@ is assumed to be available on the host machine.
 The following packages can be built within the SLAM-Superbuild:
 - `ceres`
 - `eigen3`
+- `flann`
 - `g2o`
 - `glog`
+- `gtsam`
 - `nanoflann`
 - `pcl`
+- `teaserpp`
 - `boost`
 
 ## CMake Variables
