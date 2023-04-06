@@ -14,7 +14,7 @@ function (find_dependencies name)
   # Seach for INSTALL_dep
   set(depends_on)
   foreach(dep IN LISTS depends)
-    if (DEFINED INSTALL_${dep} AND ${INSTALL_${dep}})
+    if (DEFINED "INSTALL_${dep}" AND "${INSTALL_${dep}}")
       list(APPEND depends_on ${dep})
     endif()
   endforeach()

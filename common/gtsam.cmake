@@ -8,9 +8,9 @@ if (${INSTALL_GTSAM})
   ExternalProject_Add(GTSAM
     DEPENDS ${GTSAM_DEPENDS}
 
-    GIT_REPOSITORY https://github.com/borglab/gtsam
-    GIT_TAG 4.2a8 # Warning : this version is not compatible with
-                  # old gcc version (e.g. Ubuntu 16 default gcc)
+    GIT_REPOSITORY https://gitlab.kitware.com/LidarView/gtsam.git
+    GIT_TAG 4.2a9-patched # Warning : this version is not compatible with
+                          # old gcc version (e.g. Ubuntu 16 default gcc)
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
     PATCH_COMMAND ${gtsam_patch_command}
@@ -32,9 +32,4 @@ if (${INSTALL_GTSAM})
       -DGTSAM_SUPPORT_NESTED_DISSECTION=OFF
       ${GENERIC_PROJECTS_ARGS}
   )
-
-  if(MSVC)
-    reset_patches_step(GTSAM)
-    add_patch_command_step(GTSAM ninja-windows-compatibility)
-  endif()
 endif()
