@@ -20,5 +20,5 @@ function (find_dependencies name)
   endforeach()
 
   set("${name}_DEPENDS" ${depends_on} PARENT_SCOPE)
-  
+
 endfunction()

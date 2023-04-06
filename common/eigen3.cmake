@@ -12,7 +12,4 @@ if (${INSTALL_Eigen3})
       -DBUILD_TESTING:BOOL=OFF
       ${GENERIC_PROJECTS_ARGS}
   )
-
-  set(Eigen3_DIR "${CMAKE_INSTALL_PREFIX}/share/eigen3/cmake")
-  set(Eigen3_INCLUDE_DIR "${CMAKE_INSTALL_PREFIX}/include/eigen3")
 endif()

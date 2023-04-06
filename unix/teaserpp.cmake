@@ -23,11 +23,7 @@ if (${INSTALL_teaserpp})
         -DBUILD_MKL:BOOL=OFF
         -DBUILD_GMOCK:BOOL=OFF
         -DBUILD_DIAGNOSTIC_PRINT:BOOL=OFF;
-        -DEigen3_DIR:FILEPATH=${Eigen3_DIR}
-        -DPCL_DIR:FILEPATH=${PCL_DIR}
         -DBOOST_ROOT:PATH=${CMAKE_INSTALL_PREFIX}
         ${GENERIC_PROJECTS_ARGS}
   )
-
-  set(teaserpp_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/teaserpp")
 endif()

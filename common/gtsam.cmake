@@ -17,7 +17,6 @@ if (${INSTALL_GTSAM})
 
     CMAKE_ARGS
       -DGTSAM_USE_SYSTEM_EIGEN:BOOL=ON
-      -DEIGEN3_INCLUDE_DIR:PATH=${Eigen3_INCLUDE_DIR}
       -DGTSAM_BUILD_TESTS:BOOL=OFF
       -DGTSAM_BUILD_EXAMPLES_ALWAYS:BOOL=OFF
       -DGTSAM_UNSTABLE_BUILD_PYTHON:BOOL=OFF
@@ -26,7 +25,6 @@ if (${INSTALL_GTSAM})
       -DGTSAM_WITH_TBB:BOOL=OFF
       -DGTSAM_DISABLE_NEW_TIMERS:BOOL=OFF
       -DBoost_USE_STATIC_LIBS:BOOL=${boost_use_static}
-      -DBoost_DIR:PATH=${Boost_DIR}
       # Pb of metis dep at packaging
       # see https://github.com/borglab/gtsam/issues/380 for more details
       # Next param disables metis use
@@ -34,8 +32,6 @@ if (${INSTALL_GTSAM})
       -DGTSAM_SUPPORT_NESTED_DISSECTION=OFF
       ${GENERIC_PROJECTS_ARGS}
   )
-
-  set(GTSAM_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/GTSAM")
 
   if(MSVC)
     reset_patches_step(GTSAM)
