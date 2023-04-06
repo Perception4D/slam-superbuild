@@ -3,7 +3,7 @@ option(SLAM_PARAVIEW_PLUGIN "Whether to build a SLAM plugin paraview wrapping" O
 option(BUILD_SLAM_SHARED_LIBS "Build shared libs on SLAM (FORCE to OFF if paraview wrapping is activated)" ON)
 option(ENABLE_OpenCV "Build SLAM parts that require OPENCV if OPENCV is found" OFF)
 option(ENABLE_g2o "Build SLAM parts that require G2o if G2o is found" OFF)
-option(ENABLE_gtsam "Build SLAM parts that require Gtsam if Gtsam is found" OFF)
+option(ENABLE_GTSAM "Build SLAM parts that require Gtsam if Gtsam is found" OFF)
 option(ENABLE_teaserpp "Build SLAM parts that require teaserpp if teaserpp is found" OFF)
 
 set(BUILD_SHARED_LIBS ${BUILD_SLAM_SHARED_LIBS})
