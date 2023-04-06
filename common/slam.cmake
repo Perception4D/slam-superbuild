@@ -36,7 +36,7 @@ if (${USE_CUSTOM_SLAM})
 else()
   set(download_step
     GIT_REPOSITORY https://gitlab.kitware.com/keu-computervision/slam.git
-    GIT_TAG v1.6
+    GIT_TAG v2.0
     GIT_SHALLOW 1
   )
 endif()
@@ -48,13 +48,6 @@ ExternalProject_Add(SLAM
   PREFIX ${PREFIX_DIR}
 
   CMAKE_ARGS
-    -DEigen3_DIR:PATH=${Eigen3_DIR}
-    -DPCL_DIR:PATH=${PCL_DIR}
-    -Dnanoflann_DIR:PATH=${nanoflann_DIR}
-    -DCeres_DIR:PATH=${Ceres_DIR}
-    -Dg2o_DIR:PATH=${g2o_DIR}
-    -DGTSAM_DIR:PATH=${GTSAM_DIR}
-    -Dteaserpp_DIR:PATH=${teaserpp_DIR}
     -DSLAM_PARAVIEW_PLUGIN:BOOL=${SLAM_PARAVIEW_PLUGIN}
     -DParaView_DIR:PATH=${PARAVIEW_BUILD_PATH}
     -DBUILD_SHARED_LIBS:BOOL=${BUILD_SHARED_LIBS}

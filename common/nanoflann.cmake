@@ -16,9 +16,6 @@ if (${INSTALL_nanoflann})
     CMAKE_ARGS
       -DNANOFLANN_BUILD_TESTS:BOOL=OFF
       -DNANOFLANN_BUILD_EXAMPLES:BOOL=OFF
-      -DEigen3_DIR:PATH=${Eigen3_DIR}
       ${GENERIC_PROJECTS_ARGS}
   )
-
-  set(nanoflann_DIR "${CMAKE_INSTALL_PREFIX}/share/nanoflann/cmake")
 endif()

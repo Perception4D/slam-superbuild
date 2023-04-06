@@ -21,11 +21,7 @@ if (${INSTALL_Ceres})
     CMAKE_ARGS
       -DBUILD_EXAMPLES:BOOL=OFF
       -DBUILD_TESTING:BOOL=OFF
-      -DEigen3_DIR:PATH=${Eigen3_DIR}
-      -Dglog_DIR:PATH=${glog_DIR}
       ${GENERIC_PROJECTS_ARGS}
       ${extra_cxx_flags}
   )
-
-  set(Ceres_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/Ceres")
 endif()

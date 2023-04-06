@@ -17,11 +17,7 @@ if (${INSTALL_g2o})
       -DG2O_USE_OPENGL:BOOL=OFF
       -DG2O_USE_VENDORED_CERES:BOOL=OFF
       -DG2O_BUILD_APPS:BOOL=OFF
-      -DCeres_DIR:FILEPATH=${Ceres_DIR}
-      -DEigen3_DIR:FILEPATH=${Eigen3_DIR}
       -DG2O_BUILD_EXAMPLES:BOOL=OFF
       ${GENERIC_PROJECTS_ARGS}
   )
-
-  set(g2o_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/g2o")
 endif()

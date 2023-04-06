@@ -19,6 +19,4 @@ if (${INSTALL_flann})
       -DBUILD_MATLAB_BINDINGS:BOOL=OFF
       ${GENERIC_PROJECTS_ARGS}
   )
-
-  set(flann_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/flann")
 endif()

@@ -13,6 +13,4 @@ if (${INSTALL_glog})
       -DWITH_GFLAGS:BOOL=OFF
       ${GENERIC_PROJECTS_ARGS}
   )
-
-  set(glog_DIR "${CMAKE_INSTALL_PREFIX}/lib/cmake/glog")
 endif()
