@@ -14,8 +14,8 @@ if (${INSTALL_PCL})
   ExternalProject_Add(PCL
     DEPENDS ${PCL_DEPENDS}
 
-    GIT_REPOSITORY https://github.com/PointCloudLibrary/pcl
-    GIT_TAG pcl-1.10.0
+    GIT_REPOSITORY https://gitlab.kitware.com/LidarView/pcl
+    GIT_TAG pcl-1.13.0-patched
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
     LOG_INSTALL ON
@@ -38,6 +38,7 @@ if (${INSTALL_PCL})
       # Disabled
       -DBUILD_examples:BOOL=OFF
       -DBUILD_apps:BOOL=OFF
+      -DBUILD_benchmarks:BOOL=OFF
       -DBUILD_tools:BOOL=OFF
       -DBUILD_global_tests:BOOL=OFF
       -DBUILD_stereo:BOOL=OFF
@@ -70,10 +71,6 @@ if (${INSTALL_PCL})
   )
 
   reset_patches_step(PCL)
-  add_patch_command_step(PCL remove-flann-requirement)
-  if (WIN32)
-    add_patch_command_step(PCL fix-bigobj-in-rc)
-  endif ()
   if (WIN32 AND MSVC AND MSVC_VERSION VERSION_LESS 1910)
     add_patch_command_step(PCL msvc2015-compatibility)
   endif()
