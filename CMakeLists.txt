@@ -36,7 +36,7 @@ set(GENERIC_PROJECTS_ARGS
   -DBUILD_SHARED_LIBS:BOOL=ON
   -DCMAKE_C_FLAGS:STRING=${CMAKE_C_FLAGS}
   -DCMAKE_CXX_FLAGS:STRING=${CMAKE_CXX_FLAGS}
-)   
+)
 
 include(ExternalProject)
 include(cmake/FindDependencies.cmake)
@@ -55,6 +55,9 @@ if (WIN32)
 else()
   include(unix/boost.cmake)
 endif()
+
+# INSTALL Flann (For PCL)
+include(common/flann.cmake)
 
 # INSTALL PCL
 include(common/pcl.cmake)
@@ -79,6 +82,14 @@ include(common/g2o.cmake)
 # -----------------------------------------------------------------------------------------------
 # INSTALL Gtsam
 include(common/gtsam.cmake)
+
+# -----------------------------------------------------------------------------------------------
+# INSTALL Teaserpp
+if (WIN32)
+  message(WARNING "TEASER++ installation is not supported on windows.")
+else()
+  include(unix/teaserpp.cmake)
+endif()
 
 # -----------------------------------------------------------------------------------------------
 # INSTALL SLAM

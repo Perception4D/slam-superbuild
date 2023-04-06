@@ -1,8 +1,14 @@
 option(INSTALL_PCL "Whether to use system PCL or to install one" ON)
 
+if(${INSTALL_teaserpp})
+  set(enable_teaser_dep ON)
+else()
+  set(enable_teaser_dep OFF)
+endif()
+
 if (${INSTALL_PCL})
   find_dependencies(PCL
-    DEPENDS Eigen3 Boost
+    DEPENDS Eigen3 Boost flann
   )
 
   ExternalProject_Add(PCL
@@ -16,11 +22,20 @@ if (${INSTALL_PCL})
     PATCH_COMMAND ${pcl_patch_command}
 
     CMAKE_ARGS
+      # Enabled for the SLAM
       -DBUILD_common:BOOL=ON
       -DBUILD_geometry:BOOL=ON
       -DBUILD_io:BOOL=ON
       -DBUILD_octree:BOOL=ON
       -DPCL_ONLY_CORE_POINT_TYPES:BOOL=ON
+      # Enabled for teaser
+      -DBUILD_2d:BOOL=${enable_teaser_dep}
+      -DBUILD_filters:BOOL=${enable_teaser_dep}
+      -DBUILD_features:BOOL=${enable_teaser_dep}
+      -DBUILD_kdtree:BOOL=${enable_teaser_dep}
+      -DBUILD_sample_consensus:BOOL=${enable_teaser_dep}
+      -DBUILD_search:BOOL=${enable_teaser_dep}
+      # Disabled
       -DBUILD_examples:BOOL=OFF
       -DBUILD_apps:BOOL=OFF
       -DBUILD_tools:BOOL=OFF
@@ -32,14 +47,8 @@ if (${INSTALL_PCL})
       -DBUILD_keypoints:BOOL=OFF
       -DBUILD_outofcore:BOOL=OFF
       -DBUILD_people:BOOL=OFF
-      -DBUILD_2d:BOOL=OFF
       -DBUILD_CUDA:BOOL=OFF
       -DBUILD_GPU:BOOL=OFF
-      -DBUILD_kdtree:BOOL=OFF
-      -DBUILD_search:BOOL=OFF
-      -DBUILD_sample_consensus:BOOL=OFF
-      -DBUILD_features:BOOL=OFF
-      -DBUILD_filters:BOOL=OFF
       -DBUILD_registration:BOOL=OFF
       -DBUILD_recognition:BOOL=OFF
       -DBUILD_segmentation:BOOL=OFF
@@ -59,6 +68,7 @@ if (${INSTALL_PCL})
       -DBoost_DIR:PATH=${Boost_DIR}
       -DBoost_INCLUDE_DIR:PATH=${Boost_INCLUDE_DIR}
       -DPCL_BUILD_WITH_BOOST_DYNAMIC_LINKING_WIN32:BOOL=OFF
+      -Dflann_DIR:PATH=${flann_DIR}
       -DEigen3_DIR:PATH=${Eigen3_DIR}
       -DEIGEN_INCLUDE_DIRS=${Eigen3_INCLUDE_DIR}
       ${GENERIC_PROJECTS_ARGS}
