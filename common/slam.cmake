@@ -20,7 +20,7 @@ if (${USE_CUSTOM_SLAM})
 endif()
 
 find_dependencies(SLAM
-  DEPENDS Eigen3 PCL Ceres nanoflann g2o GTSAM teaserpp
+  DEPENDS Eigen3 Boost PCL Ceres nanoflann g2o GTSAM teaserpp
 )
 
 set(download_step)
