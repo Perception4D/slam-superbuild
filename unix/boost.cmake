@@ -1,7 +1,6 @@
 option(INSTALL_Boost "Whether to use system boost or to install one" ON)
 
 if (${INSTALL_Boost})
-  set(boost_use_static OFF)
 
   set(boost_required_lib
     # The following are for pcl
@@ -25,11 +24,7 @@ if (${INSTALL_Boost})
     --prefix=${CMAKE_INSTALL_PREFIX}
   )
 
-  if (${boost_use_static})
-    list(APPEND boost_options link=static)
-  else()
-    list(APPEND boost_options link=shared)
-  endif()
+  list(APPEND boost_options link=shared)
 
   ExternalProject_Add(Boost
 

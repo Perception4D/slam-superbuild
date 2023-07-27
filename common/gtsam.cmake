@@ -24,7 +24,6 @@ if (${INSTALL_GTSAM})
       -DGTSAM_INSTALL_MATLAB_TOOLBOX:BOOL=OFF
       -DGTSAM_WITH_TBB:BOOL=OFF
       -DGTSAM_DISABLE_NEW_TIMERS:BOOL=OFF
-      -DBoost_USE_STATIC_LIBS:BOOL=${boost_use_static}
       # Pb of metis dep at packaging
       # see https://github.com/borglab/gtsam/issues/380 for more details
       # Next param disables metis use
