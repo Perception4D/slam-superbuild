@@ -55,5 +55,6 @@ ExternalProject_Add(SLAM
     -DENABLE_g2o=${ENABLE_g2o}
     -DENABLE_GTSAM=${ENABLE_GTSAM}
     -DENABLE_teaserpp=${ENABLE_teaserpp}
+    -DBoost_USE_STATIC_LIBS:BOOL=OFF # Needed and used by PCL only
     ${GENERIC_PROJECTS_ARGS}
 )
