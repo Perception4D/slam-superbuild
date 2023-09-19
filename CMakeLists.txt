@@ -44,6 +44,11 @@ include(ExternalProject)
 include(cmake/FindDependencies.cmake)
 include(cmake/AddPatchCommandStep.cmake)
 
+# To allow big path on windows
+if (WIN32)
+  add_compile_options("/bigobj")
+endif()
+
 # -----------------------------------------------------------------------------------------------
 # INSTALL Eigen3
 include(common/eigen3.cmake)
