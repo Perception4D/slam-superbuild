@@ -18,9 +18,8 @@ if (${INSTALL_Boost})
   endif ()
 
   set(boost_platform_options)
-  list(APPEND boost_platform_options
-    "--toolset=msvc-${msvc_ver}"
-    address-model=64)
+  list(APPEND boost_platform_options "--toolset=msvc-${msvc_ver}" address-model=64)
+  list(APPEND boost_platform_options threading=multi)
 
   set(boost_required_lib
     # The following are for pcl
@@ -40,10 +39,7 @@ if (${INSTALL_Boost})
 
   set(boost_options ${boost_required_lib})
   list(TRANSFORM boost_options PREPEND --with-)
-  list(APPEND boost_options
-    --prefix=${CMAKE_INSTALL_PREFIX}
-  )
-
+  list(APPEND boost_options --prefix=${CMAKE_INSTALL_PREFIX})
   list(APPEND boost_options link=shared)
 
   ExternalProject_Add(Boost

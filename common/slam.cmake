@@ -36,7 +36,7 @@ if (${USE_CUSTOM_SLAM})
 else()
   set(download_step
     GIT_REPOSITORY https://gitlab.kitware.com/keu-computervision/slam.git
-    GIT_TAG v2.0
+    GIT_TAG master
     GIT_SHALLOW 1
   )
 endif()
