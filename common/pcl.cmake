@@ -55,6 +55,7 @@ if (${INSTALL_PCL})
       -DBUILD_segmentation:BOOL=OFF
       -DBUILD_simulation:BOOL=OFF
       -DBUILD_visualization:BOOL=OFF
+      -DWITH_CUDA:BOOL=OFF
       -DWITH_QT:BOOL=OFF
       -DWITH_OPENNI=OFF
       -DWITH_OPENNI2=OFF
