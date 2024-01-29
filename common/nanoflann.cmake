@@ -9,7 +9,7 @@ if (${INSTALL_nanoflann})
     DEPENDS ${nanoflann_DEPENDS}
 
     GIT_REPOSITORY https://github.com/jlblancoc/nanoflann
-    GIT_TAG v1.4.2
+    GIT_TAG v1.5.4
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
 

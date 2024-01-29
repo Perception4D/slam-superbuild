@@ -13,7 +13,7 @@ if (${INSTALL_Ceres})
     DEPENDS ${Ceres_DEPENDS}
 
     GIT_REPOSITORY https://github.com/ceres-solver/ceres-solver
-    GIT_TAG 2.1.0 # Warning : this version is not compatible with
+    GIT_TAG 2.2.0 # Warning : this version is not compatible with
                   # old gcc version (e.g. Ubuntu 16 default gcc)
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
@@ -21,6 +21,7 @@ if (${INSTALL_Ceres})
     CMAKE_ARGS
       -DBUILD_EXAMPLES:BOOL=OFF
       -DBUILD_TESTING:BOOL=OFF
+      -DUSE_CUDA:BOOL=OFF
       ${GENERIC_PROJECTS_ARGS}
       ${extra_cxx_flags}
   )
