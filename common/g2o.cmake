@@ -9,7 +9,7 @@ if (${INSTALL_g2o})
     DEPENDS ${g2o_DEPENDS}
 
     GIT_REPOSITORY https://github.com/RainerKuemmerle/g2o
-    GIT_TAG 20230223_git
+    GIT_TAG 20230806_git
     GIT_SHALLOW 1
     PREFIX ${PREFIX_DIR}
 
